@@ -3,151 +3,252 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A R C H I V E</title>
+    <title>MK_01 // ARCHIVE</title>
+    <meta name="description" content="MK_01 — ARCHIVE. Energy, frequency, vibration. Hardware, embedded systems, and bare-metal software.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <!-- Peak Boot Sequence Overlay -->
-    <div id="boot-screen">
-        <div id="boot-text" class="vcr-text"></div>
-    </div>
+<body data-theme="obsidian">
+    <main class="stage">
+        <!-- Top Frame -->
+        <header class="frame-top">
+            <a class="brand" href="#00_manifesto.md" data-buffer="manifesto">
+                <span class="brand-mark" aria-hidden="true">▣</span>
+                <span class="brand-name">mk_01</span>
+                <span class="brand-sep">/</span>
+                <span class="brand-sub">archive</span>
+            </a>
 
-    <!-- CRT TV / Blurish Dotish Overlay -->
-    <div class="crt-screen"></div>
-    <div class="scanlines"></div>
-    <div class="crt-vignette"></div>
-
-    <div class="cursor-dot" id="cursor-dot"></div>
-    
-    <main class="content">
-        <header class="reveal">
-            <div class="logo glitch" data-text="MK_01">MK_01</div>
-            <div class="status-indicator">
-                <div class="recording-dot"></div>
-                <span>V-TRACKING // SYNCED</span>
-            </div>
+            <nav class="top-actions" aria-label="Controls">
+                <button class="cmd-btn" id="theme-toggle" type="button" title="Cycle theme (t)">
+                    <span class="cmd-colon">:</span>theme <span class="theme-pill" id="theme-name">obsidian</span>
+                </button>
+                <button class="cmd-btn" id="cmd-trigger" type="button" title="Open command palette (:)">
+                    <span class="cmd-colon">:</span>cmd
+                </button>
+            </nav>
         </header>
 
-        <section class="hero reveal delay-1">
-            <h1 class="monolith vcr-text glitch-text" data-text="ARCHIVE">ARCHIVE</h1>
-            <p class="manifesto">ENERGY // FREQUENCY // VIBRATION</p>
-        </section>
+        <!-- Editor Workspace -->
+        <section class="editor" aria-label="Archive Workspace">
+            <!-- Mobile Tree Toggle -->
+            <button class="tabline" id="mobile-tree-toggle" type="button" aria-expanded="false" aria-controls="tree">
+                <span class="tab-dir">~/archive/</span>
+                <span class="tab-file" id="mobile-active-file">00_manifesto.md</span>
+                <span class="tab-toggle" aria-hidden="true">↓</span>
+            </button>
 
-        <section id="systems" class="informative-section">
-            <div class="section-header reveal">
-                <h2>[ 01. CORE_SYSTEMS ]</h2>
-            </div>
-            
-            <div class="systems-terminal reveal delay-1">
-                <div class="terminal-tabs">
-                    <div class="tab active" onclick="switchTab(event, 'mechanics')">MECHANICS</div>
-                    <div class="tab" onclick="switchTab(event, 'electronics')">ELECTRONICS</div>
-                    <div class="tab" onclick="switchTab(event, 'software')">SOFTWARE</div>
+            <!-- Left File Tree -->
+            <nav class="tree" id="tree" aria-label="Archive Buffers">
+                <div class="tree-header">
+                    <span class="tree-root">~/archive</span>
+                    <span class="tree-count">5 buffers</span>
                 </div>
-                <div class="terminal-content">
-                    <div id="tab-mechanics" class="tab-pane active">
-                        <h3>[ KINETICS ]</h3>
-                        <p>Physical linkages and precision topography. The violent kinetic transfer of power.</p>
-                    </div>
-                    <div id="tab-electronics" class="tab-pane">
-                        <h3>[ EMBEDDED ]</h3>
-                        <p>Embedded architecture and PCB design. The central nervous system of the machine.</p>
-                    </div>
-                    <div id="tab-software" class="tab-pane">
-                        <h3>[ LOGIC ]</h3>
-                        <p>C, C++, and bare-metal logic. Writing the rules that bend silicon to will.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+                <ul class="tree-list" role="listbox" aria-label="Files">
+                    <li>
+                        <button class="tree-item is-active" data-buffer="manifesto" role="option" aria-selected="true">
+                            <span class="tree-idx">1</span>
+                            <span class="tree-icon">~</span>
+                            <span class="tree-name">00_manifesto.md</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="tree-item" data-buffer="systems" role="option" aria-selected="false">
+                            <span class="tree-idx">2</span>
+                            <span class="tree-icon">#</span>
+                            <span class="tree-name">01_systems.sys</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="tree-item" data-buffer="cyberdeck" role="option" aria-selected="false">
+                            <span class="tree-idx">3</span>
+                            <span class="tree-icon">*</span>
+                            <span class="tree-name">02_cyberdeck_01.hw</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="tree-item" data-buffer="edc" role="option" aria-selected="false">
+                            <span class="tree-idx">4</span>
+                            <span class="tree-icon">!</span>
+                            <span class="tree-name">03_edc_machine.os</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="tree-item" data-buffer="signal" role="option" aria-selected="false">
+                            <span class="tree-idx">5</span>
+                            <span class="tree-icon">≈</span>
+                            <span class="tree-name">04_signal_lab.dsp</span>
+                        </button>
+                    </li>
+                </ul>
 
-        <section id="artifacts" class="informative-section">
-            <div class="section-header reveal">
-                <h2>[ 02. ARTIFACTS ]</h2>
-            </div>
-            <div class="projects-grid">
-                <!-- Cyberdeck Project -->
-                <div class="project-card reveal" onclick="openModal('OnePeiceCyberDeck(GOAT).mp4')">
-                    <div class="tv-frame">
-                        <div class="project-media">
-                            <img src="assets/cyberdeck.jpeg" alt="Cyberdeck">
-                            <div class="vcr-osd">
-                                <span class="vcr-play">► PLAY</span>
+                <div class="tree-meta">
+                    <div class="meta-row"><span class="meta-k">RIG</span><span class="meta-v">MK_01</span></div>
+                    <div class="meta-row"><span class="meta-k">CORE</span><span class="meta-v">BARE-METAL</span></div>
+                    <div class="meta-row"><span class="meta-k">NAV</span><span class="meta-v">j/k · 1-5 · :</span></div>
+                </div>
+            </nav>
+
+            <!-- Right Buffer Pane -->
+            <div class="pane">
+                <div class="winbar">
+                    <span class="winbar-path" id="winbar-path">~/archive/00_manifesto.md</span>
+                    <span class="winbar-meta" id="winbar-meta">utf-8 · md</span>
+                </div>
+
+                <div class="buffer" id="buffer" tabindex="0" aria-live="polite">
+                    <!-- Buffer 0: Manifesto -->
+                    <article class="buf-view is-active" data-buf="manifesto">
+                        <div class="buf-kicker">// 00 — IDENTITY</div>
+                        <h1 class="buf-display">ARCHIVE</h1>
+                        <p class="buf-lead">Energy, frequency, and vibration — rendered in silicon, PCB traces, and bare-metal code.</p>
+
+                        <div class="code-block">
+                            <div class="code-line"><span class="ln">01</span><span class="kw">const</span> <span class="fn">MK_01</span> = {</div>
+                            <div class="code-line"><span class="ln">02</span>  <span class="ty">focus</span>: [<span class="str">"mechanics"</span>, <span class="str">"electronics"</span>, <span class="str">"bare-metal"</span>],</div>
+                            <div class="code-line"><span class="ln">03</span>  <span class="ty">thesis</span>: <span class="str">"bend silicon and kinetics to will"</span>,</div>
+                            <div class="code-line"><span class="ln">04</span>  <span class="ty">artifacts</span>: <span class="num">2</span>, <span class="cm">// cyberdeck_01, edc_machine</span></div>
+                            <div class="code-line"><span class="ln">05</span>};</div>
+                        </div>
+
+                        <div class="quick-links">
+                            <button class="inline-action" data-jump="cyberdeck">open 02_cyberdeck_01.hw ↩</button>
+                            <button class="inline-action" data-jump="edc">open 03_edc_machine.os ↩</button>
+                            <button class="inline-action" data-jump="signal">launch 04_signal_lab.dsp ↩</button>
+                        </div>
+                    </article>
+
+                    <!-- Buffer 1: Systems -->
+                    <article class="buf-view" data-buf="systems">
+                        <div class="buf-kicker">// 01 — CORE_SYSTEMS</div>
+                        <h2 class="buf-title">Three layers of the machine.</h2>
+
+                        <div class="sys-list">
+                            <div class="sys-item">
+                                <div class="sys-head">
+                                    <span class="sys-tag">[01] KINETICS</span>
+                                    <span class="sys-sub">MECHANICS</span>
+                                </div>
+                                <p>Physical linkages, enclosures, and precision topography. The violent kinetic transfer of power.</p>
+                            </div>
+
+                            <div class="sys-item">
+                                <div class="sys-head">
+                                    <span class="sys-tag">[02] EMBEDDED</span>
+                                    <span class="sys-sub">ELECTRONICS</span>
+                                </div>
+                                <p>Embedded architecture, power delivery, and custom PCB design. The central nervous system of the machine.</p>
+                            </div>
+
+                            <div class="sys-item">
+                                <div class="sys-head">
+                                    <span class="sys-tag">[03] LOGIC</span>
+                                    <span class="sys-sub">SOFTWARE</span>
+                                </div>
+                                <p>C, C++, and bare-metal logic. Writing the deterministic rules that bend silicon to will.</p>
                             </div>
                         </div>
-                    </div>
-                    <div class="project-details">
-                        <h3>CYBERDECK_01</h3>
-                        <p>Custom computing rig. Retro-futuristic hardware meets terminal architecture.</p>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- EDC Machine Project -->
-                <div class="project-card reveal">
-                    <div class="tv-frame">
-                        <div class="project-media placeholder">
-                            <canvas id="noise-canvas-1"></canvas>
-                            <div class="vcr-osd">
-                                <span class="vcr-rec">● REC</span>
-                                <span class="vcr-text">WORK_IN_PROGRESS // T-0:00:00</span>
+                    <!-- Buffer 2: Cyberdeck -->
+                    <article class="buf-view" data-buf="cyberdeck">
+                        <div class="buf-kicker">// 02 — ARTIFACT_01</div>
+                        <h2 class="buf-title">CYBERDECK_01</h2>
+                        <p class="buf-desc">Custom computing rig. Retro-futuristic hardware meets terminal architecture.</p>
+
+                        <div class="artifact-frame">
+                            <img src="assets/cyberdeck.jpeg" alt="Cyberdeck 01 custom computing rig" loading="lazy">
+                            <div class="artifact-overlay">
+                                <button class="play-trigger" id="play-cyberdeck" type="button">► PLAY_REEL [OnePeiceCyberDeck]</button>
                             </div>
                         </div>
-                    </div>
-                    <div class="project-details">
-                        <h3>EDC_MACHINE</h3>
-                        <p>Minimal phone engineered from scratch. Bespoke kernel, custom OS, bare-metal.</p>
-                    </div>
+
+                        <div class="spec-grid">
+                            <div class="spec-cell"><span class="spec-k">TYPE</span><span class="spec-v">Portable Terminal Rig</span></div>
+                            <div class="spec-cell"><span class="spec-k">STATUS</span><span class="spec-v">OPERATIONAL</span></div>
+                            <div class="spec-cell"><span class="spec-k">MEDIA</span><span class="spec-v">MP4 Reel Available</span></div>
+                        </div>
+                    </article>
+
+                    <!-- Buffer 3: EDC Machine -->
+                    <article class="buf-view" data-buf="edc">
+                        <div class="buf-kicker">// 03 — ARTIFACT_02</div>
+                        <h2 class="buf-title">EDC_MACHINE</h2>
+                        <p class="buf-desc">Minimal phone engineered from scratch. Bespoke kernel, custom OS, bare-metal.</p>
+
+                        <div class="artifact-frame artifact-noise">
+                            <canvas id="noise-canvas"></canvas>
+                            <div class="noise-hud">
+                                <span class="rec-badge">● WIP // T-0:00:00</span>
+                                <span class="rec-sub">KERNEL_BRINGUP // DISPLAY_BUS_INIT</span>
+                            </div>
+                        </div>
+
+                        <div class="spec-grid">
+                            <div class="spec-cell"><span class="spec-k">TARGET</span><span class="spec-v">Pocket Bare-Metal</span></div>
+                            <div class="spec-cell"><span class="spec-k">STACK</span><span class="spec-v">Custom PCB + Bespoke OS</span></div>
+                            <div class="spec-cell"><span class="spec-k">STATUS</span><span class="spec-v">IN_PROGRESS</span></div>
+                        </div>
+                    </article>
+
+                    <!-- Buffer 4: Signal Lab -->
+                    <article class="buf-view" data-buf="signal">
+                        <div class="buf-kicker">// 04 — TELEMETRY_DSP</div>
+                        <h2 class="buf-title">ENERGY // FREQUENCY // VIBRATION</h2>
+                        <p class="buf-desc">Interactive signal synthesizer. Modulate amplitude, harmonic sweep, and kinetic impulse.</p>
+
+                        <div class="osc-frame">
+                            <canvas id="signal-canvas"></canvas>
+                            <div class="osc-readout" id="osc-readout">MODE: IDLE // 60.0 Hz // 0.40 Vpp</div>
+                        </div>
+
+                        <div class="signal-controls">
+                            <button class="sig-btn" data-sig="energy" type="button">⚡ ENERGY_SURGE</button>
+                            <button class="sig-btn" data-sig="frequency" type="button">∿ FREQ_SWEEP</button>
+                            <button class="sig-btn" data-sig="vibration" type="button">◎ KINETIC_PULSE</button>
+                            <button class="sig-btn" data-sig="reset" type="button">↺ RESET</button>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
+
+        <!-- Bottom Status Bar & Command Line -->
+        <footer class="bar">
+            <div class="bar-left">
+                <span class="mode-badge" id="mode-badge">NORMAL</span>
+                <span class="bar-id">MK_01 // ARCHIVE</span>
+            </div>
+            <div class="bar-state">
+                <span class="state-item"><span class="state-k">SYS</span> <span class="state-v" id="state-sys">SYNCED</span></span>
+                <span class="state-item"><span class="state-k">SIG</span> <span class="state-v" id="state-sig">IDLE</span></span>
+                <span class="state-item"><span class="state-k">POS</span> <span class="state-v" id="state-pos">1/5</span></span>
+            </div>
+        </footer>
+
+        <div class="cmdline" id="cmdline" aria-hidden="true">
+            <span class="cmdline-prefix">:</span>
+            <input type="text" id="cmd-input" autocomplete="off" spellcheck="false" placeholder="type help, theme, 1-5, or cyberdeck...">
+            <span class="cmdline-hint" id="cmd-hint">ESC to close</span>
+        </div>
     </main>
 
-    <!-- Modal with Blur Background -->
-    <div id="video-modal" class="modal hidden">
-        <div class="modal-bg" onclick="closeModal()"></div>
+    <!-- Video Modal -->
+    <div id="video-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Cyberdeck Video">
+        <div class="modal-bg" id="modal-bg"></div>
         <div class="modal-content">
-            <div class="modal-close" onclick="closeModal()">[X] EJECT</div>
-            <div class="crt-video-frame">
+            <div class="modal-bar">
+                <span>~/archive/OnePeiceCyberDeck(GOAT).mp4</span>
+                <button class="modal-close" id="modal-close" type="button">[ESC] EJECT</button>
+            </div>
+            <div class="video-frame">
                 <video id="modal-video" src="" controls playsinline></video>
-                <div class="modal-scanlines"></div>
             </div>
         </div>
     </div>
-
-    <!-- Interactive Overlays -->
-    <div id="freq-sweep"></div>
-    <div id="energy-surge"></div>
-
-    <!-- The Minimal Vector Footer -->
-    <footer id="vector-footer" class="reveal">
-        <div class="vector-grid">
-            <div class="vector-item delay-1" onclick="triggerEnergy()">
-                <svg viewBox="0 0 100 100" class="crt-svg">
-                    <polygon points="50,10 20,55 45,55 45,90 80,45 55,45" fill="none" stroke="currentColor" stroke-width="4"/>
-                </svg>
-                <div class="vector-label">ENERGY</div>
-            </div>
-            <div class="vector-item delay-2" onclick="triggerFrequency()">
-                <svg viewBox="0 0 100 100" class="crt-svg">
-                    <path d="M 10,50 Q 30,10 50,50 T 90,50" fill="none" stroke="currentColor" stroke-width="4"/>
-                    <line x1="10" y1="50" x2="90" y2="50" stroke="currentColor" stroke-width="1" opacity="0.5" stroke-dasharray="2 2"/>
-                </svg>
-                <div class="vector-label">FREQUENCY</div>
-            </div>
-            <div class="vector-item delay-3" onclick="triggerVibration(event)">
-                <svg viewBox="0 0 100 100" class="crt-svg">
-                    <circle cx="50" cy="50" r="15" fill="none" stroke="currentColor" stroke-width="2"/>
-                    <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
-                    <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="10 10"/>
-                </svg>
-                <div class="vector-label">VIBRATION</div>
-            </div>
-        </div>
-    </footer>
 
     <script src="script.js"></script>
 </body>
