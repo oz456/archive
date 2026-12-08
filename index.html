@@ -117,6 +117,10 @@
                         <div><dt>ENCLOSURE</dt><dd>Custom 3D-Printed Chassis</dd></div>
                         <div><dt>PERIPHERALS</dt><dd>65% Mechanical + Integrated Display</dd></div>
                     </dl>
+                    <div class="artifact-actions">
+                        <button class="pill-btn" id="cyberdeck-copy-link" type="button">COPY VIDEO LINK</button>
+                        <a class="ghost-link" href="cyberdeck/">OPEN DIRECT LINK ↗</a>
+                    </div>
                 </div>
             </article>
 
@@ -179,9 +183,18 @@
         <div class="modal-shell">
             <div class="modal-head">
                 <span>CYBERDECK_01 // REEL</span>
-                <button class="modal-close" id="modal-close" type="button">[ESC] CLOSE</button>
+                <div class="modal-actions">
+                    <button class="modal-copy" id="modal-copy" type="button">COPY LINK</button>
+                    <button class="modal-close" id="modal-close" type="button">[ESC] CLOSE</button>
+                </div>
             </div>
-            <video id="modal-video" src="" controls playsinline></video>
+            <div class="modal-stage">
+                <video id="modal-video" controls playsinline preload="metadata"></video>
+                <button class="video-play-overlay hidden" id="video-play-overlay" type="button" aria-label="Play video with audio">
+                    <span class="play-triangle" aria-hidden="true"></span>
+                    <span>PLAY REEL</span>
+                </button>
+            </div>
         </div>
     </div>
 

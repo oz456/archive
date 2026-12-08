@@ -403,26 +403,162 @@
     }
 
     // -------------------------------------------------------------------------
-    // Cinema Modal (CYBERDECK_01 Reel)
+    // Cinema Modal & Direct Link Routing (CYBERDECK_01 Reel)
     // -------------------------------------------------------------------------
-    function openModal() {
-        modalVideo.src = "OnePeiceCyberDeck(GOAT).mp4";
+    const ASSET_ROOT = document.currentScript && document.currentScript.src
+        ? new URL(".", document.currentScript.src).href
+        : "./";
+    const VIDEO_SRC = new URL("OnePeiceCyberDeck(GOAT).mp4", ASSET_ROOT).href;
+    const VIDEO_POSTER = new URL("assets/cyberdeck.jpeg", ASSET_ROOT).href;
+    const isCyberdeckRoute = document.body.dataset.route === "cyberdeck";
+
+    const videoPlayOverlay = document.getElementById("video-play-overlay");
+    const modalCopyBtn = document.getElementById("modal-copy");
+    const cardCopyBtn = document.getElementById("cyberdeck-copy-link");
+
+    function getCyberdeckShareUrl() {
+        if (window.location.protocol === "file:") {
+            return new URL("index.html#cyberdeck", ASSET_ROOT).href;
+        }
+        return new URL("cyberdeck/", ASSET_ROOT).href;
+    }
+
+    function setPlayOverlayVisible(visible) {
+        if (!videoPlayOverlay) return;
+        videoPlayOverlay.classList.toggle("hidden", !visible);
+    }
+
+    function hasCyberdeckDeepLink() {
+        const params = new URLSearchParams(window.location.search);
+        const reel = (params.get("reel") || params.get("video") || "").toLowerCase();
+        const hash = window.location.hash.replace(/^#/, "").toLowerCase();
+        return reel === "cyberdeck" || hash === "cyberdeck";
+    }
+
+    function clearDeepLinkFromUrl() {
+        if (window.location.protocol === "file:" || !hasCyberdeckDeepLink()) return;
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete("reel");
+        cleanUrl.searchParams.delete("video");
+        if (cleanUrl.hash.toLowerCase() === "#cyberdeck") cleanUrl.hash = "";
+        window.history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+    }
+
+    function openModal({ autoplay = true } = {}) {
+        if (modalVideo.src !== VIDEO_SRC) {
+            modalVideo.src = VIDEO_SRC;
+        }
+        if (!modalVideo.poster) {
+            modalVideo.poster = VIDEO_POSTER;
+        }
+        modalVideo.muted = false;
         modal.classList.remove("hidden");
-        modalVideo.play().catch(() => {});
+
+        if (autoplay) {
+            setPlayOverlayVisible(false);
+            modalVideo.play().catch(() => {
+                setPlayOverlayVisible(true);
+            });
+        } else {
+            modalVideo.pause();
+            setPlayOverlayVisible(true);
+        }
     }
 
     function closeModal() {
+        if (isCyberdeckRoute) {
+            window.location.href = ASSET_ROOT;
+            return;
+        }
         modal.classList.add("hidden");
+        setPlayOverlayVisible(false);
         modalVideo.pause();
-        modalVideo.src = "";
+        modalVideo.removeAttribute("src");
+        modalVideo.load();
+        clearDeepLinkFromUrl();
+    }
+
+    function fallbackCopyText(text) {
+        const tmp = document.createElement("textarea");
+        tmp.value = text;
+        tmp.setAttribute("readonly", "");
+        tmp.style.position = "fixed";
+        tmp.style.left = "-9999px";
+        tmp.style.top = "0";
+        document.body.appendChild(tmp);
+        tmp.focus({ preventScroll: true });
+        tmp.select();
+        tmp.setSelectionRange(0, text.length);
+        const ok = document.execCommand("copy");
+        tmp.remove();
+        return ok;
+    }
+
+    async function copyShareLink(btn, copiedLabel = "COPIED") {
+        const url = getCyberdeckShareUrl();
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+            try {
+                await navigator.clipboard.writeText(url);
+                copied = true;
+            } catch {
+                copied = false;
+            }
+        }
+        if (!copied) {
+            try {
+                copied = fallbackCopyText(url);
+            } catch {
+                copied = false;
+            }
+        }
+        if (!copied) {
+            window.prompt("Copy direct video link:", url);
+            return;
+        }
+        const original = btn.dataset.label || btn.textContent;
+        btn.dataset.label = original;
+        btn.textContent = copiedLabel;
+        btn.classList.add("is-copied");
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove("is-copied");
+        }, 1800);
+    }
+
+    if (videoPlayOverlay) {
+        videoPlayOverlay.addEventListener("click", (e) => {
+            e.stopPropagation();
+            modalVideo.muted = false;
+            modalVideo.play().catch(() => {});
+        });
+    }
+
+    modalVideo.addEventListener("play", () => {
+        setPlayOverlayVisible(false);
+    });
+
+    if (modalCopyBtn) {
+        modalCopyBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            copyShareLink(modalCopyBtn, "COPIED ✓");
+        });
+    }
+
+    if (cardCopyBtn) {
+        cardCopyBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            copyShareLink(cardCopyBtn, "LINK COPIED ✓");
+        });
     }
 
     if (cyberdeckTrigger) {
-        cyberdeckTrigger.addEventListener("click", openModal);
+        cyberdeckTrigger.addEventListener("click", () => openModal({ autoplay: true }));
         cyberdeckTrigger.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                openModal();
+                openModal({ autoplay: true });
             }
         });
     }
@@ -437,4 +573,14 @@
             cycleTheme();
         }
     });
+
+    window.addEventListener("hashchange", () => {
+        if (hasCyberdeckDeepLink() && modal.classList.contains("hidden")) {
+            openModal({ autoplay: false });
+        }
+    });
+
+    if (isCyberdeckRoute || hasCyberdeckDeepLink()) {
+        openModal({ autoplay: false });
+    }
 })();

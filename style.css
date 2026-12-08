@@ -491,6 +491,19 @@ button {
     text-align: right;
 }
 
+.artifact-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.pill-btn.is-copied {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
 /* Resonance Footer */
 .resonance {
     padding: 80px 0 48px;
@@ -595,6 +608,8 @@ button {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 12px;
     padding: 12px 16px;
     border-bottom: 1px solid rgba(235, 230, 219, 0.14);
     font-size: 11px;
@@ -602,8 +617,29 @@ button {
     color: #ebe6db;
 }
 
+.modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.modal-copy {
+    color: #9e988e;
+    transition: color 200ms var(--ease);
+}
+
+.modal-copy:hover,
+.modal-copy.is-copied {
+    color: #ebe6db;
+}
+
 .modal-close {
     color: var(--accent);
+}
+
+.modal-stage {
+    position: relative;
+    background: #000;
 }
 
 .modal-shell video {
@@ -611,6 +647,42 @@ button {
     max-height: 78vh;
     display: block;
     background: #000;
+}
+
+.video-play-overlay {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    border: 1px solid rgba(235, 230, 219, 0.35);
+    background: rgba(5, 5, 5, 0.82);
+    backdrop-filter: blur(8px);
+    color: #ebe6db;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    transition: border-color 200ms var(--ease), transform 200ms var(--ease), background-color 200ms var(--ease);
+}
+
+.video-play-overlay:hover {
+    border-color: var(--accent);
+    background: rgba(5, 5, 5, 0.94);
+    transform: translate(-50%, -50%) scale(1.03);
+}
+
+.video-play-overlay.hidden {
+    display: none;
+}
+
+.play-triangle {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 6px 0 6px 10px;
+    border-color: transparent transparent transparent var(--accent);
 }
 
 /* Responsive */

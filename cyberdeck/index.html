@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBERDECK_01 // REEL — MK_01 ARCHIVE</title>
+    <meta name="description" content="CYBERDECK_01 custom 3D-printed portable terminal rig reel — MK_01 // ARCHIVE.">
+    <meta property="og:title" content="CYBERDECK_01 // REEL — MK_01 ARCHIVE">
+    <meta property="og:description" content="Custom computing rig. Matte-black 3D-printed chassis housing a 65% mechanical deck, angled wide display, and exposed USB hub bay.">
+    <meta property="og:type" content="video.other">
+    <meta property="og:url" content="https://oz456.github.io/archive/cyberdeck/">
+    <meta property="og:image" content="https://oz456.github.io/archive/assets/cyberdeck.jpeg">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body data-theme="obsidian" data-route="cyberdeck">
+    <!-- Living Harmonic ASCII Field -->
+    <canvas id="field-canvas" aria-hidden="true"></canvas>
+
+    <!-- Minimal Floating Chrome -->
+    <header class="topbar">
+        <a href="../" class="mark" aria-label="MK_01 Archive Home">
+            <svg class="crosshair" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="12" y1="2" x2="12" y2="22" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <circle cx="12" cy="12" r="2.5" class="laser-dot" />
+            </svg>
+            <span class="mark-id">MK_01</span>
+        </a>
+
+        <div class="topbar-meta">
+            <span class="telemetry" id="telemetry-readout">FIELD // 60.0 Hz</span>
+            <button class="pill-btn" id="audio-toggle" type="button" aria-pressed="false" title="Toggle analog harmonic tone">
+                AUDIO: <span id="audio-state">OFF</span>
+            </button>
+            <button class="pill-btn" id="theme-toggle" type="button" title="Cycle palette (t)">
+                <span id="theme-label">OBSIDIAN</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Direct Cyberdeck Reel Modal -->
+    <div id="video-modal" class="modal" role="dialog" aria-modal="true" aria-label="Cyberdeck 01 Reel">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-shell">
+            <div class="modal-head">
+                <span>CYBERDECK_01 // REEL</span>
+                <div class="modal-actions">
+                    <button class="modal-copy" id="modal-copy" type="button">COPY LINK</button>
+                    <button class="modal-close" id="modal-close" type="button">[ESC] ARCHIVE</button>
+                </div>
+            </div>
+            <div class="modal-stage">
+                <video id="modal-video" src="../OnePeiceCyberDeck(GOAT).mp4" poster="../assets/cyberdeck.jpeg" controls playsinline preload="metadata"></video>
+                <button class="video-play-overlay" id="video-play-overlay" type="button" aria-label="Play video with audio">
+                    <span class="play-triangle" aria-hidden="true"></span>
+                    <span>PLAY REEL</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../script.js"></script>
+</body>
+</html>
